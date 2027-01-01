@@ -1,4 +1,4 @@
-import {BookOpen, Copy, Check} from 'lucide-react';
+import {BookOpen, Copy, Check, MessageCircle} from 'lucide-react';
 import {useState} from 'react';
 import {CONFIRMATION_ITEMS, RESTAURANT_INFO} from '../data/restaurant';
 import {SafeImage} from './SafeImage';
@@ -6,9 +6,10 @@ import {SafeImage} from './SafeImage';
 interface OnlineMenuSectionProps {
   onCopy: (text: string, label: string) => void;
   onOpenMenu: () => void;
+  onOpenOrder: () => void;
 }
 
-export function OnlineMenuSection({onCopy, onOpenMenu}: OnlineMenuSectionProps) {
+export function OnlineMenuSection({onCopy, onOpenMenu, onOpenOrder}: OnlineMenuSectionProps) {
   const [phoneCopied, setPhoneCopied] = useState(false);
 
   const handleCopyPhone = () => {
@@ -44,6 +45,15 @@ export function OnlineMenuSection({onCopy, onOpenMenu}: OnlineMenuSectionProps) 
                 >
                   <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>Open Menu Here</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onOpenOrder}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] border border-[#1E3A2F] bg-[#FAF9F6] text-[#1E3A2F] text-sm font-medium rounded-md hover:bg-[#E8EFEA] transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Order via WhatsApp</span>
                 </button>
 
                 <a
