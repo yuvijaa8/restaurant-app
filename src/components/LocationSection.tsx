@@ -47,18 +47,9 @@ export function LocationSection({onCopy}: LocationSectionProps) {
       return;
     }
     setFormError('');
-    const note =
-      'Hello The Food Story (Hotel KSR Grand, Sandila), I'm ' +
-      trimmedName +
-      '. I'd like to check table availability for ' +
-      numericSize +
-      ' ' +
-      (numericSize === 1 ? 'guest' : 'guests') +
-      ' around ' +
-      preferredTime +
-      '. We're interested in ' +
-      cuisineNote +
-      '. Could you confirm seating and today's menu?';
+    const note = `Hello The Food Story (Hotel KSR Grand, Sandila), I'm ${trimmedName}. I'd like to check table availability for ${numericSize} ${
+      numericSize === 1 ? 'guest' : 'guests'
+    } around ${preferredTime}. We're interested in ${cuisineNote}. Could you confirm seating and today's menu?`;
     setPreparedNote(note);
   };
 
@@ -305,7 +296,7 @@ export function LocationSection({onCopy}: LocationSectionProps) {
                     <span>Call restaurant now</span>
                   </a>
                   <a
-                    href={RESTAURANT_INFO.whatsappHref + '?text=' + encodeURIComponent(preparedNote)}
+                    href={`${RESTAURANT_INFO.whatsappHref}?text=${encodeURIComponent(preparedNote)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E3A2F] hover:underline underline-offset-4 min-h-[40px]"
