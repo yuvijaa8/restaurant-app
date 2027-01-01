@@ -1,5 +1,5 @@
 import {useState, type FormEvent} from 'react';
-import {Navigation, Phone, Copy, Check, MapPin, Clock} from 'lucide-react';
+import {Navigation, Phone, Copy, Check, MapPin, Clock, MessageCircle} from 'lucide-react';
 import {RESTAURANT_INFO, WEEKLY_HOURS} from '../data/restaurant';
 
 interface LocationSectionProps {
@@ -47,9 +47,18 @@ export function LocationSection({onCopy}: LocationSectionProps) {
       return;
     }
     setFormError('');
-    const note = `Hello The Food Story (Hotel KSR Grand, Sandila), I'm ${trimmedName}. I'd like to check table availability for ${numericSize} ${
-      numericSize === 1 ? 'guest' : 'guests'
-    } around ${preferredTime}. We're interested in ${cuisineNote}. Could you confirm seating and today's menu?`;
+    const note =
+      'Hello The Food Story (Hotel KSR Grand, Sandila), I'm ' +
+      trimmedName +
+      '. I'd like to check table availability for ' +
+      numericSize +
+      ' ' +
+      (numericSize === 1 ? 'guest' : 'guests') +
+      ' around ' +
+      preferredTime +
+      '. We're interested in ' +
+      cuisineNote +
+      '. Could you confirm seating and today's menu?';
     setPreparedNote(note);
   };
 
@@ -136,6 +145,16 @@ export function LocationSection({onCopy}: LocationSectionProps) {
               >
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span className="tabular-nums">Call {RESTAURANT_INFO.phoneDisplay}</span>
+              </a>
+
+              <a
+                href={RESTAURANT_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] border border-[#1E3A2F] text-[#1E3A2F] text-sm font-medium rounded-md hover:bg-[#E8EFEA] transition-colors whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>WhatsApp us</span>
               </a>
 
               <a
@@ -284,6 +303,15 @@ export function LocationSection({onCopy}: LocationSectionProps) {
                   >
                     <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>Call restaurant now</span>
+                  </a>
+                  <a
+                    href={RESTAURANT_INFO.whatsappHref + '?text=' + encodeURIComponent(preparedNote)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1E3A2F] hover:underline underline-offset-4 min-h-[40px]"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Send on WhatsApp</span>
                   </a>
                 </div>
               </div>
