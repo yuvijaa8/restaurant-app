@@ -30,6 +30,7 @@ export const RESTAURANT_INFO = {
   fullAddress: 'Hotel KSR Grand, Lucknow Road, Tiloiya, Sandila, Hardoi, Uttar Pradesh 241204',
   phoneDisplay: '+91 95197 55525',
   phoneHref: 'tel:+919519755525',
+  whatsappHref: 'https://wa.me/919519755525',
   hotelDeskDisplay: '+91 81234 66492',
   hotelDeskHref: 'tel:+918123466492',
   dailyHours: '11:00 AM – 11:00 PM',
