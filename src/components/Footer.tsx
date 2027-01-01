@@ -1,3 +1,4 @@
+import {MessageCircle} from 'lucide-react';
 import {RESTAURANT_INFO} from '../data/restaurant';
 
 interface FooterProps {
@@ -38,6 +39,17 @@ export function Footer({onOpenMenu}: FooterProps) {
                   className="text-[#171614] hover:text-[#1E3A2F] transition-colors"
                 >
                   Online Menu
+                </a>
+              </li>
+              <li>
+                <a
+                  href={RESTAURANT_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-[#171614] hover:text-[#1E3A2F] transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  WhatsApp the restaurant
                 </a>
               </li>
               <li>
