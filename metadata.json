@@ -1,0 +1,6 @@
+{
+  "name": "The Food Story Restaurant",
+  "description": "One-page homepage for The Food Story Restaurant at Hotel KSR Grand, Lucknow Road, Sandila — featuring Indian, Tandoori, Chinese, and Continental menu categories, online menu links, call, and directions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
