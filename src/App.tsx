@@ -7,10 +7,12 @@ import {OnlineMenuSection} from './components/OnlineMenuSection';
 import {LocationSection} from './components/LocationSection';
 import {Footer} from './components/Footer';
 import {MenuModal, type MenuFilterId} from './components/MenuModal';
+import {OrderModal} from './components/OrderModal';
 
 export default function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [orderOpen, setOrderOpen] = useState(false);
   const [menuInitialCategory, setMenuInitialCategory] = useState<MenuFilterId>('all');
   const timerRef = useRef<number | null>(null);
 
@@ -54,7 +56,11 @@ export default function App() {
       <main className="flex-1">
         <HeroSection onOpenMenu={() => handleOpenMenu('all')} />
         <MenuCategoriesSection onOpenMenu={handleOpenMenu} />
-        <OnlineMenuSection onCopy={handleCopy} onOpenMenu={() => handleOpenMenu('all')} />
+        <OnlineMenuSection
+          onCopy={handleCopy}
+          onOpenMenu={() => handleOpenMenu('all')}
+          onOpenOrder={() => setOrderOpen(true)}
+        />
         <LocationSection onCopy={handleCopy} />
       </main>
       <Footer onOpenMenu={() => handleOpenMenu('all')} />
@@ -64,6 +70,8 @@ export default function App() {
         initialCategory={menuInitialCategory}
         onClose={() => setMenuOpen(false)}
       />
+
+      <OrderModal isOpen={orderOpen} onClose={() => setOrderOpen(false)} />
 
       {toastMessage && (
         <div
