@@ -22,6 +22,7 @@ export function LocationSection({onCopy}: LocationSectionProps) {
 
   // Visit Planner form state (builds a real copyable inquiry note for calling/messaging)
   const [guestName, setGuestName] = useState('');
+  const [mobileNumber, setMobileNumber] = useState('');
   const [partySize, setPartySize] = useState('4');
   const [preferredTime, setPreferredTime] = useState('7:30 PM');
   const [cuisineNote, setCuisineNote] = useState('Indian & Tandoori');
@@ -46,8 +47,13 @@ export function LocationSection({onCopy}: LocationSectionProps) {
       setFormError('Please choose a party size between 1 and 40 guests.');
       return;
     }
+    const trimmedMobile = mobileNumber.trim();
+    if (!trimmedMobile) {
+      setFormError('Please enter your mobile number so the restaurant can contact you.');
+      return;
+    }
     setFormError('');
-    const note = `Hello The Food Story (Hotel KSR Grand, Sandila), I'm ${trimmedName}. I'd like to check table availability for ${numericSize} ${
+    const note = `Hello The Food Story (Hotel KSR Grand, Sandila), I'm ${trimmedName}. My mobile number is ${trimmedMobile}. I'd like to check table availability for ${numericSize} ${
       numericSize === 1 ? 'guest' : 'guests'
     } around ${preferredTime}. We're interested in ${cuisineNote}. Could you confirm seating and today's menu?`;
     setPreparedNote(note);
@@ -191,6 +197,28 @@ export function LocationSection({onCopy}: LocationSectionProps) {
                     if (formError) setFormError('');
                   }}
                   placeholder="e.g. Rajesh Verma"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#D6D1C6] rounded-md text-[#171614] placeholder:text-[#8A8479] focus:border-[#1E3A2F]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="mobile-number"
+                  className="block text-xs font-medium text-[#171614] mb-1.5"
+                >
+                  Mobile number
+                </label>
+                <input
+                  id="mobile-number"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  value={mobileNumber}
+                  onChange={(e) => {
+                    setMobileNumber(e.target.value);
+                    if (formError) setFormError('');
+                  }}
+                  placeholder="e.g. 98765 43210"
                   className="w-full min-h-[44px] px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#D6D1C6] rounded-md text-[#171614] placeholder:text-[#8A8479] focus:border-[#1E3A2F]"
                 />
               </div>
